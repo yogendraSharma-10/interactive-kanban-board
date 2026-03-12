@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A full-featured, interactive Kanban board application for managing tasks and workflows.">
+    
+    <title>Interactive Kanban Board</title>
+    
+    <!-- Favicon (optional, but good practice) -->
+    <!-- <link rel="icon" href="favicon.ico" type="image/x-icon"> -->
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="src/css/style.css">
+    
+    <!-- Main JavaScript file, loaded as a module to support imports/exports -->
+    <script src="src/js/main.js" type="module" defer></script>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="app-header">
+        <h1>Interactive Kanban Board</h1>
+    </header>
+
+    <!-- Main Content: The Kanban Board -->
+    <main class="board-container">
+        
+        <!-- This div will be populated with lists and cards by JavaScript -->
+        <div id="kanban-board" class="kanban-board">
+            <!-- Example of a list structure (for reference, will be generated dynamically)
+            <div class="kanban-list" data-list-id="list-1">
+                <div class="list-header">
+                    <h2 class="list-title" contenteditable="true">To Do</h2>
+                </div>
+                <div class="list-cards">
+                    <div class="kanban-card" draggable="true" data-card-id="card-1">
+                        <p contenteditable="true">Task 1</p>
+                    </div>
+                </div>
+                <button class="add-card-btn">+ Add a card</button>
+            </div>
+            -->
+        </div>
+
+        <!-- Form for adding a new list -->
+        <div class="add-list-container">
+            <form id="add-list-form" class="add-list-form">
+                <input type="text" id="new-list-title" class="add-list-input" placeholder="+ Add another list" required autocomplete="off">
+                <button type="submit" class="add-list-button">Add List</button>
+            </form>
+        </div>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="app-footer">
+        <p>Built with Vanilla JavaScript, HTML, and CSS. State is saved to Local Storage.</p>
+    </footer>
+
+    <!-- ====================================================================== -->
+    <!-- TEMPLATES for dynamic element creation -->
+    <!-- These are not rendered by the browser but can be cloned by JavaScript -->
+    <!-- ====================================================================== -->
+
+    <!-- Template for a new Kanban List -->
+    <template id="list-template">
+        <div class="kanban-list" draggable="true">
+            <div class="list-header">
+                <h2 class="list-title" contenteditable="true">New List</h2>
+                <button class="delete-list-btn" aria-label="Delete list">&times;</button>
+            </div>
+            <div class="list-cards">
+                <!-- Cards will be dynamically inserted here -->
+            </div>
+            <div class="list-footer">
+                <form class="add-card-form" hidden>
+                    <textarea class="add-card-textarea" placeholder="Enter a title for this card..." required></textarea>
+                    <div class="add-card-controls">
+                        <button type="submit" class="add-card-submit-btn">Add Card</button>
+                        <button type="button" class="cancel-add-card-btn" aria-label="Cancel adding card">&times;</button>
+                    </div>
+                </form>
+                <button class="open-add-card-form-btn">
+                    <img src="assets/icons/add-plus.svg" alt="Add icon" class="add-icon">
+                    Add a card
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <!-- Template for a new Kanban Card -->
+    <template id="card-template">
+        <div class="kanban-card" draggable="true">
+            <p class="card-content" contenteditable="true"></p>
+            <button class="delete-card-btn" aria-label="Delete card">&times;</button>
+        </div>
+    </template>
+
+</body>
+</html>
