@@ -1,0 +1,81 @@
+```json
+{
+  "name": "interactive-kanban-board",
+  "version": "1.0.0",
+  "description": "A full-featured Kanban board application allowing users to create lists and cards, drag-and-drop cards between lists, edit content in-place, and persist board state using local storage.",
+  "main": "src/js/main.js",
+  "type": "module",
+  "scripts": {
+    "start": "live-server . --port=8080 --open=index.html",
+    "lint": "eslint src/js/**/*.js",
+    "lint:fix": "eslint src/js/**/*.js --fix",
+    "format": "prettier --write \"**/*.{html,css,js,json,md}\"",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "husky install"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-username/interactive-kanban-board.git"
+  },
+  "keywords": [
+    "kanban",
+    "javascript",
+    "html",
+    "css",
+    "drag-and-drop",
+    "localstorage",
+    "trello-clone"
+  ],
+  "author": "Your Name <youremail@example.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/your-username/interactive-kanban-board/issues"
+  },
+  "homepage": "https://github.com/your-username/interactive-kanban-board#readme",
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "husky": "^8.0.0",
+    "lint-staged": "^15.2.2",
+    "live-server": "^1.2.2",
+    "prettier": "^3.2.5"
+  },
+  "lint-staged": {
+    "*.{js,css,md,html,json}": "prettier --write",
+    "*.js": "eslint --cache --fix"
+  },
+  "eslintConfig": {
+    "extends": [
+      "airbnb-base",
+      "prettier"
+    ],
+    "parserOptions": {
+      "ecmaVersion": "latest",
+      "sourceType": "module"
+    },
+    "env": {
+      "browser": true,
+      "es2021": true
+    },
+    "rules": {
+      "no-console": "warn",
+      "no-alert": "off",
+      "no-plusplus": [
+        "error",
+        {
+          "allowForLoopAfterthoughts": true
+        }
+      ]
+    }
+  },
+  "prettier": {
+    "singleQuote": true,
+    "semi": true,
+    "tabWidth": 2,
+    "trailingComma": "es5",
+    "printWidth": 80
+  }
+}
+```
