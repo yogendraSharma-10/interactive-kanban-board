@@ -1,0 +1,414 @@
+/*
+ * Interactive Kanban Board Stylesheet
+ * Project: Interactive Kanban Board
+ * Description: A full-featured Kanban board application with drag-and-drop functionality.
+ * Version: 1.0.0
+ */
+
+/* ==========================================================================
+   1. CSS Variables (Custom Properties)
+   ========================================================================== */
+
+:root {
+  /* Colors */
+  --color-bg-main: #f4f5f7;
+  --color-bg-list: #ebecf0;
+  --color-bg-card: #ffffff;
+  --color-bg-input: #fafbfc;
+  --color-bg-button-primary: #0079bf;
+  --color-bg-button-primary-hover: #026aa7;
+  --color-bg-button-secondary: #e2e4e9;
+  --color-bg-button-secondary-hover: #d6d9e0;
+  --color-bg-drag-over: #dcdfe4;
+
+  /* Text */
+  --color-text-primary: #172b4d;
+  --color-text-secondary: #5e6c84;
+  --color-text-light: #ffffff;
+  --color-text-placeholder: #8c9bab;
+
+  /* Borders & Shadows */
+  --color-border: #c4c9d4;
+  --color-shadow: rgba(9, 30, 66, 0.25);
+  --shadow-card: 0 1px 2px var(--color-shadow);
+  --shadow-card-hover: 0 4px 8px var(--color-shadow);
+
+  /* Typography */
+  --font-family-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-size-base: 14px;
+  --font-size-large: 16px;
+  --font-size-xl: 20px;
+  --font-weight-regular: 400;
+  --font-weight-bold: 600;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+
+  /* Borders */
+  --border-radius-sm: 3px;
+  --border-radius-md: 5px;
+
+  /* Transitions */
+  --transition-speed: 0.15s;
+  --transition-timing: ease-in-out;
+}
+
+/* ==========================================================================
+   2. Global Resets & Base Styles
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%; /* 16px */
+}
+
+body {
+  background-color: var(--color-bg-main);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+textarea,
+input,
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* ==========================================================================
+   3. Layout
+   ========================================================================== */
+
+#kanban-board-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-header {
+  padding: var(--spacing-md) var(--spacing-xl);
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+.app-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+#board-container {
+  flex-grow: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Custom scrollbar for a cleaner look */
+#board-container::-webkit-scrollbar {
+  height: 12px;
+}
+
+#board-container::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+#board-container::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+}
+
+#board-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   4. Components
+   ========================================================================== */
+
+/* 4.1 Lists */
+.kanban-list {
+  flex-shrink: 0;
+  width: 272px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-list);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.list-title {
+  padding: var(--spacing-xs);
+  border-radius: var(--border-radius-sm);
+  width: 100%;
+}
+
+.list-title:focus {
+  background-color: var(--color-bg-card);
+  box-shadow: inset 0 0 0 2px var(--color-bg-button-primary);
+  outline: none;
+}
+
+.list-cards {
+  flex-grow: 1;
+  padding: 0 var(--spacing-sm);
+  overflow-y: auto;
+  min-height: 40px; /* Provides a drop target for empty lists */
+}
+
+/* Custom scrollbar for card lists */
+.list-cards::-webkit-scrollbar {
+  width: 8px;
+}
+
+.list-cards::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+
+.list-cards::-webkit-scrollbar-thumb {
+  background: #c4c9d4;
+  border-radius: 10px;
+}
+
+.list-cards::-webkit-scrollbar-thumb:hover {
+  background: #a5adba;
+}
+
+/* 4.2 Cards */
+.kanban-card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--border-radius-sm);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-sm) var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+  cursor: grab;
+  transition: box-shadow var(--transition-speed) var(--transition-timing),
+    transform var(--transition-speed) var(--transition-timing);
+  word-wrap: break-word;
+}
+
+.kanban-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.kanban-card:last-child {
+  margin-bottom: 0;
+}
+
+.card-content {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  display: block; /* Ensure it takes full width */
+}
+
+.card-content:focus {
+  box-shadow: inset 0 0 0 2px var(--color-bg-button-primary);
+  border-radius: var(--border-radius-sm);
+  background-color: var(--color-bg-card);
+}
+
+/* 4.3 Add New Forms (List & Card) */
+.add-new-container {
+  flex-shrink: 0;
+  width: 272px;
+}
+
+.add-new-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  transition: background-color var(--transition-speed) var(--transition-timing);
+}
+
+.add-new-btn:hover {
+  background-color: var(--color-bg-button-secondary-hover);
+}
+
+.add-new-btn .icon {
+  width: 16px;
+  height: 16px;
+  margin-right: var(--spacing-xs);
+}
+
+/* Specific styling for the "Add another list" button */
+#add-list-container .add-new-btn {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--color-text-primary);
+}
+#add-list-container .add-new-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.add-new-form {
+  background-color: var(--color-bg-list);
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius-md);
+}
+
+.add-new-form textarea,
+.add-new-form input {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 2px solid var(--color-bg-button-primary);
+  border-radius: var(--border-radius-sm);
+  margin-bottom: var(--spacing-sm);
+  box-shadow: var(--shadow-card);
+  resize: none;
+}
+
+.add-new-form textarea::placeholder,
+.add-new-form input::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.btn {
+  padding: 6px 12px;
+  border-radius: var(--border-radius-sm);
+  font-weight: var(--font-weight-bold);
+  transition: background-color var(--transition-speed) var(--transition-timing);
+}
+
+.btn-primary {
+  background-color: var(--color-bg-button-primary);
+  color: var(--color-text-light);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-bg-button-primary-hover);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  font-size: 24px;
+  line-height: 1;
+  padding: 0 var(--spacing-sm);
+}
+
+.btn-secondary:hover {
+  color: var(--color-text-primary);
+}
+
+/* 4.4 Drag & Drop States */
+.kanban-card.is-dragging {
+  opacity: 0.5;
+  transform: rotate(3deg);
+  box-shadow: 0 8px 16px var(--color-shadow);
+  cursor: grabbing;
+}
+
+.kanban-list .list-cards.drag-over {
+  background-color: var(--color-bg-drag-over);
+  border-radius: var(--border-radius-sm);
+}
+
+.drop-zone {
+  height: 40px;
+  background-color: rgba(0, 0, 0, 0.1);
+  border: 2px dashed rgba(0, 0, 0, 0.2);
+  border-radius: var(--border-radius-sm);
+  margin-bottom: var(--spacing-sm);
+  transition: height 0.1s ease-in-out;
+}
+
+/* ==========================================================================
+   5. Utility Classes
+   ========================================================================== */
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   6. Media Queries (Responsiveness)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: var(--spacing-sm) var(--spacing-lg);
+  }
+
+  .app-title {
+    font-size: 18px;
+  }
+
+  #board-container {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-sm);
+  }
+
+  .kanban-list,
+  .add-new-container {
+    width: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  #board-container {
+    /* On very small screens, allow vertical stacking if preferred */
+    /* For this project, we'll keep horizontal scroll as it's more Trello-like */
+    padding: var(--spacing-xs);
+    gap: var(--spacing-xs);
+  }
+
+  .kanban-list,
+  .add-new-container {
+    width: 85vw; /* Make lists take up more viewport width */
+  }
+}
